@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 
 function ChatWindow({ onClose }: { onClose: () => void }) {
@@ -8,7 +7,7 @@ function ChatWindow({ onClose }: { onClose: () => void }) {
     <div className="mb-3 w-80 max-w-[calc(100vw-2rem)] rounded-2xl border border-sage/30 bg-cream p-4 text-sm text-charcoal shadow-soft">
       <div className="mb-3 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Image src="/images/logo.png" alt="Parent Helper" width={24} height={24} className="h-6 w-auto rounded-md" />
+          <img src="/images/logo.svg" alt="Parent Helper" width={24} height={24} className="h-6 w-auto rounded-md" />
           <p className="font-semibold text-charcoal">Need a hand?</p>
         </div>
         <button
@@ -49,7 +48,7 @@ export default function ChatBot() {
         onClick={() => setOpen((prev) => !prev)}
         className="flex items-center gap-2 rounded-full border border-sage/30 bg-white/90 px-4 py-2 text-sm font-medium text-charcoal shadow-soft transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage/40"
       >
-        <Image src="/images/logo.png" alt="Parent Helper" width={20} height={20} className="h-5 w-auto" />
+        <img src="/images/logo.svg" alt="Parent Helper" width={20} height={20} className="h-5 w-auto" />
         {open ? "Close chat" : "Ask Parent Helper"}
       </button>
     </div>

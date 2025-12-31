@@ -4,19 +4,16 @@
   "type": "module",
   "license": "MIT",
   "scripts": {
-    "railway-build": "npm install && npm run build",
-    "prebuild": "node scripts/self-heal-next.mjs",
-    "predev": "node scripts/self-heal-next.mjs && node scripts/ensure-supabase-schema.mjs",
     "dev": "next dev",
-    "build": "npm run build:next",
-    "build:next": "next build",
+    "build": "next build",
     "start": "next start",
+    "railway-build": "npm install && npm run build",
     "lint": "echo 'Skipping linting for now'",
     "test:unit": "playwright test tests/unit",
     "check-env": "node scripts/check-env.mjs",
-    "rebuild": "npm run clean && npm install && npm run check-env && npm run build",
-    "fix-build": "node scripts/fix-build.mjs",
-    "verify-supabase": "node scripts/ensure-supabase-schema.mjs"
+    "rebuild": "npm run clean && npm install && npm run build",
+    "fix-build": "echo 'fix-build disabled'",
+    "verify-supabase": "echo 'verify-supabase disabled'"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",

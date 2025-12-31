@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import Image from "next/image";
 import { useEffect, useState } from "react";
 import { hasSupabaseBrowserEnv, supabaseBrowser } from "@/lib/supabase";
 
@@ -63,7 +62,7 @@ export default function Footer() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: "easeOut" }}
           >
-            <Image src="/images/logo.png" alt="Parent Helper logo" width={120} height={48} className="h-12 w-auto" />
+            <img src="/images/logo.svg" alt="Parent Helper logo" width={120} height={48} className="h-12 w-auto" />
           </motion.div>
           <p className="max-w-sm text-sm text-cream/70">
             Parent Helper is your companion for finding joyful family classes, guides, and warm community spaces near you.

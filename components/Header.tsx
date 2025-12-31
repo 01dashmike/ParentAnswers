@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { usePathname } from "next/navigation";
@@ -156,12 +155,11 @@ export default function Header() {
             transition={{ type: "spring", stiffness: 200, damping: 15 }}
             className="cursor-pointer"
           >
-            <Image
-              src="/images/logo.png"
+            <img
+              src="/images/logo.svg"
               alt="Parent Helper"
               width={80}
               height={80}
-              priority
               className="h-12 w-auto transition-transform duration-300 md:h-14"
             />
           </motion.div>

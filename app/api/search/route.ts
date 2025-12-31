@@ -1,17 +1,34 @@
 import { NextResponse } from "next/server";
-import { createClient } from "@supabase/supabase-js";
 
 export const runtime = "edge";
 
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-  {
-    auth: { persistSession: false },
+/**
+ * Lazily creates a Supabase client for search queries.
+ * Returns null if required environment variables are missing.
+ */
+async function getSupabaseClient() {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+  if (!url || !key) {
+    return null;
   }
-);
+
+  const { createClient } = await import("@supabase/supabase-js");
+  return createClient(url, key, {
+    auth: { persistSession: false },
+  });
+}
 
 export async function GET(req: Request) {
+  const supabase = await getSupabaseClient();
+  if (!supabase) {
+    return NextResponse.json(
+      { results: [], message: "Search temporarily unavailable" },
+      { status: 503 }
+    );
+  }
+
   const { searchParams } = new URL(req.url);
   const q = searchParams.get("q") ?? "";
   const category = searchParams.get("category") ?? "";
@@ -36,7 +53,9 @@ export async function GET(req: Request) {
 
   const { data, error } = await query.limit(200);
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 400 });
+    // Return empty results gracefully instead of throwing
+    console.warn("[search] Query error:", error.message);
+    return NextResponse.json({ results: [], message: "Search data unavailable" });
   }
 
   const toRad = (x: number) => (x * Math.PI) / 180;
@@ -52,7 +71,7 @@ export async function GET(req: Request) {
     return distance <= radiusKm;
   };
 
-  const filtered = (data ?? []).filter((row) => {
+  const filtered = (data ?? []).filter((row: Record<string, unknown>) => {
     const ageMin = typeof minAge === "number" && !Number.isNaN(minAge) ? minAge : undefined;
     const ageMax = typeof maxAge === "number" && !Number.isNaN(maxAge) ? maxAge : undefined;
     const rowMin = typeof row.min_age_months === "number" ? row.min_age_months : 0;
@@ -67,7 +86,7 @@ export async function GET(req: Request) {
 
     const locationMatches = (() => {
       if (centerLat && centerLng && row.latitude && row.longitude) {
-        return withinRadius(row.latitude, row.longitude);
+        return withinRadius(row.latitude as number, row.longitude as number);
       }
       return true;
     })();

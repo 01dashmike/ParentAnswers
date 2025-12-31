@@ -100,7 +100,7 @@ export async function POST(req: Request) {
         name: "Parent Helper",
         logo: {
           "@type": "ImageObject",
-          url: `${baseUrl}/images/logo.png`,
+          url: `${baseUrl}/images/logo.svg`,
         },
       },
       url: `${baseUrl}/blog/${slug}`,
