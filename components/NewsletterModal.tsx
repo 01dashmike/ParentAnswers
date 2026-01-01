@@ -30,11 +30,11 @@ export default function NewsletterModal() {
   useEffect(() => {
     if (!shouldShowModal()) return;
 
-    const timer = window.setTimeout(() => setOpen(true), 5000);
+    const timer = window.setTimeout(() => setOpen(true), 8000);
 
     const handleScroll = () => {
       const scrolled = window.scrollY + window.innerHeight;
-      const halfPage = document.body.scrollHeight * 0.5;
+      const halfPage = document.body.scrollHeight * 0.6;
       if (scrolled >= halfPage) {
         setOpen(true);
         window.removeEventListener("scroll", handleScroll);
@@ -75,41 +75,46 @@ export default function NewsletterModal() {
   };
 
   return (
-    <div className="fixed inset-0 z-[120] flex items-center justify-center bg-charcoal/40 px-4 py-10 backdrop-blur-sm">
-      <div className="relative w-full max-w-lg rounded-xl bg-cream p-8 shadow-xl">
+    <div className="fixed inset-0 z-[120] flex items-center justify-center bg-stone-900/40 px-4 py-10 backdrop-blur-sm">
+      <div className="relative w-full max-w-md rounded-xl bg-white p-8 shadow-xl">
         <button
           type="button"
           onClick={close}
-          className="absolute right-5 top-5 text-sm text-charcoal/50 transition hover:text-charcoal"
-          aria-label="Close newsletter sign-up"
+          className="absolute right-4 top-4 text-stone-400 transition hover:text-stone-600"
+          aria-label="Close"
         >
-          ✕
+          <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.5">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M6 6l12 12M18 6L6 18" />
+          </svg>
         </button>
         <div className="space-y-4">
-          <h2 className="text-2xl font-semibold text-charcoal">
-            Join the Parent Helper Family
+          <h2 className="text-xl font-semibold text-stone-900">
+            Stay informed, stay calm
           </h2>
-          <p className="text-charcoal/70">
-            Weekly inspiration, gentle reminders, and curated activities for your family inbox.
+          <p className="text-stone-600 text-sm">
+            Get weekly parenting insights and new answers delivered to your inbox. No spam, just helpful guidance.
           </p>
           <form className="space-y-4" onSubmit={handleSubmit}>
-            <label className="block text-sm font-medium text-charcoal">
+            <label className="block text-sm font-medium text-stone-700">
               Email address
               <input
                 type="email"
                 name="email"
                 required
-                className="mt-2 w-full rounded-full border border-sage/30 px-4 py-3 text-sm text-charcoal placeholder:text-charcoal/40 focus:border-sage focus:outline-none focus:ring-0"
+                className="input mt-2"
                 placeholder="you@example.com"
               />
             </label>
             <button
               type="submit"
-              className="w-full rounded-full bg-sage px-5 py-3 text-sm font-semibold text-white transition hover:bg-sage/90 hover:text-[#C97C5C]"
+              className="btn btn-primary w-full"
             >
-              Sign me up
+              Subscribe
             </button>
           </form>
+          <p className="text-xs text-stone-400 text-center">
+            Unsubscribe anytime. We respect your privacy.
+          </p>
         </div>
       </div>
     </div>

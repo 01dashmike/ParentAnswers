@@ -5,7 +5,7 @@ import ResultsSplit from "@/components/search/ResultsSplit";
 import SearchBarSticky from "@/components/search/SearchBarSticky";
 
 export const metadata = {
-  title: "Search classes | Parent Helper",
+  title: "Search | ParentAnswers",
 };
 
 export const dynamic = "force-dynamic";

@@ -4,7 +4,6 @@ import localFont from "next/font/local";
 import type { Metadata } from "next";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
-import ChatBot from "@/components/ChatBot";
 
 const inter = localFont({
   variable: "--font-inter",
@@ -41,9 +40,9 @@ const poppins = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Parent Helper",
+  title: "ParentAnswers — Calm, practical parenting guidance",
   description:
-    "Discover curated baby and toddler activities across the United Kingdom with Parent Helper.",
+    "Find reassuring, evidence-informed answers to your parenting questions. Calm guidance for every stage of your child's journey.",
 };
 
 export default function RootLayout({
@@ -56,13 +55,12 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} ${poppins.variable} scroll-smooth`}
     >
-      <body className="min-h-screen bg-cream text-charcoal antialiased">
+      <body className="min-h-screen bg-stone-50 text-stone-800 antialiased">
         <div className="relative flex min-h-screen flex-col">
           <Header />
-          <main className="relative flex-1 pt-24 md:pt-32">{children}</main>
+          <main className="relative flex-1 pt-16">{children}</main>
           <Footer />
         </div>
-        <ChatBot />
       </body>
     </html>
   );

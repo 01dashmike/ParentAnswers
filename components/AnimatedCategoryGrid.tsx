@@ -55,8 +55,8 @@ export default function AnimatedCategoryGrid() {
           Explore categories that families love
         </h2>
         <p className="mt-3 text-base text-slateSoft/70">
-          Every Parent Helper collection arrives with curated notes, age guides,
-          and accessibility insights to help you choose the perfect session.
+          Browse topics that matter most to parents. Each category contains
+          carefully researched answers and guidance.
         </p>
       </div>
 

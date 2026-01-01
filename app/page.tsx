@@ -1,169 +1,252 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import Carousel from "@/components/Carousel";
-import NewsletterModal from "@/components/NewsletterModal";
-import HeroSection from "@/components/HeroSection";
 
 export const metadata: Metadata = {
-  title: "Parent Helper — Discover magical days",
+  title: "ParentAnswers — Calm, practical parenting guidance",
   description:
-    "Search inspiring parent-and-child classes, compare warm community spaces, and save the experiences that light up your little one's world.",
+    "Find reassuring, evidence-informed answers to your parenting questions. Calm guidance for every stage of your child's journey.",
 };
 
-const CATEGORIES = [
+const FEATURED_QUESTIONS = [
   {
-    title: "Sensory & Messy Play",
-    description:
-      "Textured explorations, gentle lights, and music for curious little hands.",
-    tags: ["Multi-sensory", "0–18 months"],
-    image: "/images/categories/messy-play.png",
+    question: "Is it normal for my baby to wake up multiple times at night?",
+    excerpt: "Night waking is completely normal for babies. Understanding sleep cycles can help you feel more confident about your baby's patterns.",
+    slug: "baby-night-waking-normal",
+    topic: "Sleep",
   },
   {
-    title: "Music & Rhythm",
-    description:
-      "Sing-alongs, percussion circles, and rhythm adventures to spark confidence.",
-    tags: ["Baby choirs", "Toddler bands"],
-    image: "/images/categories/music.jpg",
+    question: "When should I introduce solid foods to my baby?",
+    excerpt: "Most babies are ready for solids around 6 months. Look for signs of readiness like sitting with support and showing interest in food.",
+    slug: "when-to-start-solids",
+    topic: "Feeding",
   },
   {
-    title: "Movement & Yoga",
-    description:
-      "Stretch, balance, and giggle through family yoga and mini dance classes.",
-    tags: ["Mindful movement", "Parent-child"],
-    image: "/images/categories/yoga.jpg",
+    question: "How do I handle toddler tantrums calmly?",
+    excerpt: "Tantrums are a normal part of development. Staying calm, validating feelings, and offering comfort can help your child learn to regulate emotions.",
+    slug: "handling-toddler-tantrums",
+    topic: "Behaviour",
   },
   {
-    title: "Outdoor Explorers",
-    description:
-      "Forest school sessions and buggy meetups to celebrate the changing seasons.",
-    tags: ["Nature trails", "Fresh air"],
-    image: "/images/categories/explorer.jpg",
+    question: "Is my child's speech development on track?",
+    excerpt: "Speech development varies widely. Understanding typical milestones while remembering every child is different can ease your concerns.",
+    slug: "speech-development-milestones",
+    topic: "Development",
   },
   {
-    title: "Creative Studios",
-    description:
-      "Art, drama, and storytelling guided by inspiring local facilitators.",
-    tags: ["Confidence building", "Small groups"],
-    image: "/images/categories/arts.jpg",
+    question: "How can I help my anxious child feel more secure?",
+    excerpt: "Anxiety in children is common and manageable. Creating predictable routines and validating their feelings builds resilience over time.",
+    slug: "helping-anxious-child",
+    topic: "Wellbeing",
   },
   {
-    title: "Community Support",
-    description:
-      "Warm hubs with peer conversations, feeding support, and expert advice.",
-    tags: ["Drop-in", "Supportive"],
-    image: "/images/categories/outdoor.jpg",
+    question: "What's the best approach to screen time for young children?",
+    excerpt: "Quality matters more than quantity. Co-viewing, setting boundaries, and balancing with other activities supports healthy development.",
+    slug: "screen-time-young-children",
+    topic: "Daily life",
+  },
+];
+
+const GUIDES = [
+  {
+    title: "The First Year: What to Expect",
+    description: "A gentle month-by-month overview of your baby's first year, covering development, sleep, and feeding.",
+    slug: "first-year-guide",
   },
   {
-    title: "Family Photography",
-    description:
-      "Capture timeless moments with your loved ones through warm, family-focused photography sessions.",
-    tags: ["Photo shoots", "Milestones"],
-    image: "/images/categories/photographer.jpg",
+    title: "Navigating the Toddler Years",
+    description: "Practical strategies for the joys and challenges of parenting a toddler, from independence to boundaries.",
+    slug: "toddler-years-guide",
   },
   {
-    title: "Postnatal Fitness",
-    description:
-      "Join gentle fitness sessions to regain strength, balance, and confidence after birth.",
-    tags: ["Rebuild core", "Mother & baby"],
-    image: "/images/categories/postnatal.jpg",
+    title: "Building Healthy Sleep Habits",
+    description: "Evidence-based approaches to sleep that respect your family's needs and your child's development.",
+    slug: "healthy-sleep-guide",
   },
-  {
-    title: "Storytime",
-    description:
-      "Engaging story sessions that spark imagination and early literacy skills.",
-    tags: ["Reading fun", "Language growth"],
-    image: "/images/categories/storytime.jpg",
-  },
+];
+
+const TOPICS = [
+  "Sleep",
+  "Feeding",
+  "Development",
+  "Behaviour",
+  "Wellbeing",
+  "Daily life",
+  "Health",
+  "Relationships",
 ];
 
 export default function Home() {
   return (
-    <>
-      {/* HERO */}
-      <HeroSection />
+    <div className="pb-16">
+      {/* Hero Section */}
+      <section className="section py-12 md:py-20">
+        <div className="max-w-2xl mx-auto text-center">
+          <h1
+            className="text-3xl md:text-4xl font-semibold leading-tight tracking-tight text-balance"
+            style={{ color: "var(--color-text)" }}
+          >
+            Calm, practical answers to your parenting questions
+          </h1>
+          <p
+            className="mt-4 text-lg text-balance"
+            style={{ color: "var(--color-text-muted)" }}
+          >
+            Evidence-informed guidance you can trust. Because parenting is hard enough without the noise.
+          </p>
+        </div>
 
-      {/* CAROUSEL */}
-      <div className="relative z-20 mt-4 sm:mt-6 lg:mt-4">
-        <Carousel />
-      </div>
-
-      {/* CATEGORIES GRID (simple version) */}
-      <section className="section my-14">
-        <h2 className="mb-2 text-2xl font-bold tracking-tight text-charcoal sm:text-3xl">
-          Explore categories that families love
-        </h2>
-        <p className="mb-6 max-w-2xl text-charcoal/70">
-          Every Parent Helper collection arrives with curated notes, age guides, and accessibility insights to help you
-          choose the perfect session.
-        </p>
-
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {CATEGORIES.map((category) => (
-            <article
-              key={category.title}
-              className="ph-card rounded-2xl shadow-soft hover-glow"
+        {/* Search */}
+        <div className="mt-8 max-w-xl mx-auto">
+          <div className="relative">
+            <input
+              type="search"
+              placeholder="Search parenting questions..."
+              className="input pl-11 pr-4 py-3 text-base"
+              aria-label="Search parenting questions"
+            />
+            <svg
+              className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5"
+              style={{ color: "var(--color-text-muted)" }}
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
             >
-              <div className="-mx-6 -mt-6 mb-4 overflow-hidden rounded-t-2xl">
-                <Image
-                  src={category.image}
-                  alt={category.title}
-                  width={400}
-                  height={260}
-                  className={`h-48 w-full transition duration-300 ease-out ${
-                    category.title === "Family Photography"
-                      ? "bg-cream object-contain"
-                      : "object-cover"
-                  }`}
-                />
-              </div>
-              <h3 className="text-lg font-semibold text-charcoal">{category.title}</h3>
-              <p className="mt-2 text-sm text-charcoal/70">
-                {category.description}
-              </p>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {category.tags.map((tag) => (
-                  <span
-                    key={`${category.title}-${tag}`}
-                    className="rounded-full bg-sage/15 px-3 py-1 text-xs font-medium text-sage"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </article>
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={1.5}
+                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+              />
+            </svg>
+          </div>
+        </div>
+
+        {/* Topics */}
+        <div className="mt-6 flex flex-wrap justify-center gap-2">
+          {TOPICS.map((topic) => (
+            <Link
+              key={topic}
+              href={`/questions?topic=${encodeURIComponent(topic.toLowerCase())}`}
+              className="tag"
+            >
+              {topic}
+            </Link>
           ))}
         </div>
       </section>
 
-      {/* RESOURCE LINKS */}
-      <section className="section my-16 rounded-2xl border border-sage/30 bg-muted/80 px-6 py-10 shadow-soft">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="max-w-xl">
-            <p className="text-sm uppercase tracking-wide text-sage">
-              Stay connected
-            </p>
-            <h3 className="mt-2 text-2xl font-semibold text-charcoal">
-              Join the Parent Helper community for weekly inspiration
-            </h3>
-            <p className="mt-2 text-charcoal/70">
-              Helpful resources and gentle reminders straight to your inbox.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <Link href="/about" className="btn btn-secondary hover:text-[#C97C5C]">
-              About Parent Helper
+      {/* Featured Questions */}
+      <section className="section py-10">
+        <div className="flex items-baseline justify-between mb-6">
+          <h2
+            className="text-xl font-semibold"
+            style={{ color: "var(--color-text)" }}
+          >
+            Popular questions
+          </h2>
+          <Link
+            href="/questions"
+            className="text-sm transition-colors link-brand"
+          >
+            View all →
+          </Link>
+        </div>
+
+        <div className="grid gap-4 md:grid-cols-2">
+          {FEATURED_QUESTIONS.map((item) => (
+            <Link
+              key={item.slug}
+              href={`/questions/${item.slug}`}
+              className="card-interactive group"
+            >
+              <span className="tag mb-3">{item.topic}</span>
+              <h3
+                className="text-base font-medium transition-colors"
+                style={{ color: "var(--color-text)" }}
+              >
+                {item.question}
+              </h3>
+              <p
+                className="mt-2 text-sm line-clamp-2"
+                style={{ color: "var(--color-text-muted)" }}
+              >
+                {item.excerpt}
+              </p>
             </Link>
-            <Link href="/contact" className="btn btn-accent">
-              Get in touch
-            </Link>
-            <Link href="/privacy" className="btn btn-primary">
-              Privacy Promise
-            </Link>
-          </div>
+          ))}
         </div>
       </section>
-      <NewsletterModal />
-    </>
+
+      {/* Guides Section */}
+      <section className="section py-10">
+        <div className="flex items-baseline justify-between mb-6">
+          <div>
+            <h2
+              className="text-xl font-semibold"
+              style={{ color: "var(--color-text)" }}
+            >
+              In-depth guides
+            </h2>
+            <p
+              className="mt-1 text-sm"
+              style={{ color: "var(--color-text-muted)" }}
+            >
+              Longer reads for when you want to go deeper
+            </p>
+          </div>
+          <Link
+            href="/guides"
+            className="text-sm transition-colors link-brand"
+          >
+            All guides →
+          </Link>
+        </div>
+
+        <div className="grid gap-4 md:grid-cols-3">
+          {GUIDES.map((guide) => (
+            <Link
+              key={guide.slug}
+              href={`/guides/${guide.slug}`}
+              className="card-interactive group"
+            >
+              <h3
+                className="text-base font-medium transition-colors"
+                style={{ color: "var(--color-text)" }}
+              >
+                {guide.title}
+              </h3>
+              <p
+                className="mt-2 text-sm"
+                style={{ color: "var(--color-text-muted)" }}
+              >
+                {guide.description}
+              </p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Trust Section */}
+      <section className="section py-10">
+        <div
+          className="rounded-2xl p-8 md:p-10 text-center max-w-2xl mx-auto"
+          style={{ backgroundColor: "var(--color-background-soft)" }}
+        >
+          <h2
+            className="text-lg font-medium"
+            style={{ color: "var(--color-text)" }}
+          >
+            Trusted by parents
+          </h2>
+          <p
+            className="mt-3"
+            style={{ color: "var(--color-text-muted)" }}
+          >
+            Our answers are reviewed for accuracy and written with care. 
+            We believe in calm, supportive guidance—no judgment, no fear-mongering.
+          </p>
+        </div>
+      </section>
+    </div>
   );
 }

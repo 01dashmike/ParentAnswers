@@ -9,27 +9,26 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        cream: "#F5F3F0",
-        sage: "#9CAF88",
-        terracotta: "#C97C5C",
-        blue: "#8BB5D6",
-        dustyBlue: "#8BB5D6",
-        charcoal: "#3A3A3A",
-        white: "#FFFFFF",
-        muted: "#FBFAF8",
-      },
-      backgroundImage: {
-        "hero-gradient": "linear-gradient(135deg, #F5F3F0 0%, #E8E1DA 100%)",
-        "sage-gradient": "linear-gradient(135deg, #A8B8A8 0%, #9CAF88 100%)",
-        "terracotta-gradient": "linear-gradient(135deg, #D4844E 0%, #C97C5C 100%)",
-        "blue-gradient": "linear-gradient(135deg, #8BB5D6 0%, #7A9FB8 100%)",
+        // ParentHelper Brand Colors (mapped to CSS variables)
+        brand: {
+          accent: "var(--color-accent)",
+          "accent-light": "var(--color-accent-light)",
+          "accent-dark": "var(--color-accent-dark)",
+          terra: "var(--color-terra)",
+          bg: "var(--color-background)",
+          "bg-soft": "var(--color-background-soft)",
+          text: "var(--color-text)",
+          "text-muted": "var(--color-text-muted)",
+          border: "var(--color-border)",
+          "border-light": "var(--color-border-light)",
+        },
       },
       boxShadow: {
-        soft: "0 4px 12px rgba(0, 0, 0, 0.05)",
+        soft: "0 2px 8px rgba(0, 0, 0, 0.04)",
       },
       borderRadius: {
-        xl: "1rem",
-        "2xl": "1.5rem",
+        xl: "0.75rem",
+        "2xl": "1rem",
       },
     },
   },

@@ -37,7 +37,7 @@ type GeneratedPayload = {
 const MIN_WORDS = 900;
 
 function buildUserPrompt(topic: Topic) {
-  return `Write a long-form UK parenting article for the Parent Helper Journal.\nAudience: UK parents and carers. Voice: warm, well-educated British parent; supportive, practical, never condescending.\nLength: 1,200-1,700 words (minimum ${MIN_WORDS} words).\nStructure: punchy hook intro; H2/H3 subheads; short paragraphs; bullet lists; one pull quote; finish with an actionable checklist.\nInclude 2-4 internal link placeholders like [link:classes/sensory] or [link:blog/sleep].\nInclude 4-7 reputable UK sources (NHS, BBC, GOV.UK, universities) and return them as an array of objects in the JSON payload.\nIf locality is provided (${topic.target_locality ?? "none"}), include a short "Getting started in ${topic.target_locality}" box with universally helpful tips (no invented venues).\nReturn strictly valid JSON matching:\n{\n  "meta": {"title": string, "excerpt": string, "category": string, "tags": string[], "hero_image": string | null, "seoTitle": string, "seoDescription": string, "locality": string | null, "postcodePrefix": string | null, "sources": [{"title": string, "url": string}] },\n  "content": "Markdown here"\n}.\nDo not include backticks or extra text.`;
+  return `Write a long-form UK parenting guide for ParentAnswers.\nAudience: UK parents and carers. Voice: calm, warm, evidence-informed; supportive, practical, never condescending.\nLength: 1,200-1,700 words (minimum ${MIN_WORDS} words).\nStructure: reassuring hook intro; H2/H3 subheads; short paragraphs; bullet lists; one pull quote; finish with an actionable checklist.\nInclude 2-4 internal link placeholders like [link:questions/sleep] or [link:guides/feeding].\nInclude 4-7 reputable UK sources (NHS, BBC, GOV.UK, universities) and return them as an array of objects in the JSON payload.\nIf locality is provided (${topic.target_locality ?? "none"}), include a short "Getting started in ${topic.target_locality}" box with universally helpful tips (no invented venues).\nReturn strictly valid JSON matching:\n{\n  "meta": {"title": string, "excerpt": string, "category": string, "tags": string[], "hero_image": string | null, "seoTitle": string, "seoDescription": string, "locality": string | null, "postcodePrefix": string | null, "sources": [{"title": string, "url": string}] },\n  "content": "Markdown here"\n}.\nDo not include backticks or extra text.`;
 }
 
 async function callOpenAI(topic: Topic, attempt = 1): Promise<GeneratedPayload> {
@@ -58,7 +58,7 @@ async function callOpenAI(topic: Topic, attempt = 1): Promise<GeneratedPayload> 
         {
           role: "system",
           content:
-            "You are a British parent writing for Parent Helper. Never mention AI, cite NHS/BBC/GOV.UK sources, keep tone supportive and practical.",
+            "You are a British parent writing for ParentAnswers. Never mention AI, cite NHS/BBC/GOV.UK sources, keep tone calm, supportive and evidence-informed.",
         },
         {
           role: "user",

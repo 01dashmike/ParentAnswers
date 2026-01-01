@@ -28,8 +28,7 @@ export default function TownClassesPage({ params }) {
       <div className="space-y-2">
         <h2 className="text-3xl font-bold tracking-tight text-slate-900">Classes in {title}</h2>
         <p className="text-slate-600">
-          These curated sessions are sourced from the Parent Helper knowledge base and showcase the
-          power of the new Next.js application architecture.
+          Browse available resources for this location.
         </p>
       </div>
 

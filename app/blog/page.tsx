@@ -4,14 +4,18 @@ import Link from "next/link";
 
 export const revalidate = 3600;
 
+export const metadata = {
+  title: "Guides | ParentAnswers",
+  description: "In-depth guides and articles for parents. Evidence-informed advice you can trust.",
+};
+
 interface SearchParams {
   category?: string;
-  locality?: string;
   q?: string;
   page?: string;
 }
 
-export default async function BlogIndex({
+export default async function GuidesIndex({
   searchParams,
 }: {
   searchParams: Promise<SearchParams>;
@@ -20,7 +24,6 @@ export default async function BlogIndex({
 
   const category = params.category ?? "";
   const search = params.q ?? "";
-  const locality = params.locality ?? "";
   const page = Math.max(1, Number(params.page ?? "1"));
   const supabaseAvailable = hasSupabaseServerEnv();
 
@@ -36,7 +39,7 @@ export default async function BlogIndex({
     let query = supabase
       .from("blog_posts_ai")
       .select(
-        "id,title,slug,excerpt,category,hero_image,reading_time_minutes,locality,created_at",
+        "id,title,slug,excerpt,category,hero_image,reading_time_minutes,created_at",
         { count: "exact" },
       )
       .eq("status", "published")
@@ -44,7 +47,6 @@ export default async function BlogIndex({
       .range(from, to);
 
     if (category) query = query.eq("category", category);
-    if (locality) query = query.eq("locality", locality);
     if (search) query = query.ilike("title", `%${search}%`);
 
     const response = await query;
@@ -53,16 +55,18 @@ export default async function BlogIndex({
   }
 
   return (
-    <div className="bg-cream text-charcoal">
-      <section className="mx-auto max-w-6xl px-4 py-12">
-        <header className="mb-8 space-y-3 text-center">
-          <h1 className="text-3xl md:text-4xl font-semibold">Parent Helper Journal</h1>
-          <p className="text-slateSoft">
-            Stories, guides, and gentle advice for families exploring the UK together.
+    <div className="bg-stone-50 text-stone-800">
+      <section className="mx-auto max-w-5xl px-4 sm:px-6 py-12">
+        <header className="mb-10 space-y-3 text-center">
+          <h1 className="text-3xl md:text-4xl font-semibold text-stone-900">
+            Guides
+          </h1>
+          <p className="text-stone-600 max-w-xl mx-auto">
+            In-depth articles and guides for parents. Evidence-informed advice to support you through every stage.
           </p>
           {!supabaseAvailable && (
-            <p className="text-sm text-terracotta">
-              Supabase environment variables are not configured, so articles will appear once the connection is set up.
+            <p className="text-sm text-amber-600">
+              Database connection not configured. Content will appear once set up.
             </p>
           )}
         </header>
@@ -72,36 +76,38 @@ export default async function BlogIndex({
             <input
               defaultValue={search}
               name="q"
-              placeholder="Search posts"
-              className="ph-input"
+              placeholder="Search guides..."
+              className="input max-w-xs"
               type="search"
             />
-            <select name="category" defaultValue={category} className="ph-input">
-              <option value="">All categories</option>
-              <option value="Parenting Advice">Parenting Advice</option>
-              <option value="Local Guide">Local Guide</option>
-              <option value="Activities">Activities</option>
+            <select name="category" defaultValue={category} className="input max-w-[180px]">
+              <option value="">All topics</option>
+              <option value="Sleep">Sleep</option>
+              <option value="Feeding">Feeding</option>
+              <option value="Development">Development</option>
+              <option value="Behaviour">Behaviour</option>
+              <option value="Wellbeing">Wellbeing</option>
             </select>
-            <input
-              defaultValue={locality}
-              name="locality"
-              placeholder="Locality"
-              className="ph-input"
-            />
-            <button className="ph-btn" type="submit">
-              Filter
+            <button className="btn btn-primary" type="submit">
+              Search
             </button>
           </form>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {(data ?? []).map((post) => (
             <PostCard key={post.id} {...post} />
           ))}
         </div>
 
+        {data.length === 0 && supabaseAvailable && (
+          <div className="text-center py-12 text-stone-500">
+            No guides found. Check back soon for new content.
+          </div>
+        )}
+
         {totalPages > 1 && (
-          <div className="mt-10 flex justify-center gap-4 text-sm">
+          <div className="mt-10 flex justify-center gap-2 text-sm">
             {Array.from({ length: totalPages }).map((_, index) => {
               const pageNumber = index + 1;
               const queryParams = new URLSearchParams(params as Record<string, string>);
@@ -110,8 +116,10 @@ export default async function BlogIndex({
                 <Link
                   key={pageNumber}
                   href={`/blog?${queryParams.toString()}`}
-                  className={`rounded-full px-3 py-1 transition ${
-                    pageNumber === page ? "bg-sage text-white" : "bg-white/70 text-charcoal hover:bg-cream"
+                  className={`rounded-lg px-3 py-1.5 transition ${
+                    pageNumber === page
+                      ? "bg-stone-800 text-white"
+                      : "bg-stone-100 text-stone-600 hover:bg-stone-200"
                   }`}
                 >
                   {pageNumber}

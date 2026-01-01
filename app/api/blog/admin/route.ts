@@ -79,7 +79,7 @@ export async function POST(req: Request) {
 
     const slug = await ensureUniqueSlug(supabase, data.slug || slugify(data.title), id);
 
-    const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://parenthelper.example";
+    const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://parentanswers.example";
     const heroImage = data.hero_image
       ? data.hero_image.startsWith("http")
         ? data.hero_image
@@ -93,11 +93,11 @@ export async function POST(req: Request) {
       description: data.seo_description || data.seo_title,
       author: {
         "@type": "Person",
-        name: "Parent Helper",
+        name: "ParentAnswers",
       },
       publisher: {
         "@type": "Organization",
-        name: "Parent Helper",
+        name: "ParentAnswers",
         logo: {
           "@type": "ImageObject",
           url: `${baseUrl}/images/logo.svg`,
